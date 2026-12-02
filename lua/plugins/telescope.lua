@@ -43,6 +43,15 @@ return {
   'nvim-telescope/telescope.nvim',
   version = '*',
   dependencies = dependencies,
+  config = function()
+    local telescope = require('telescope')
+    telescope.setup({})
+
+    -- Guarded: the extension can still be missing if the native build failed.
+    if fzf_build then
+      pcall(telescope.load_extension, 'fzf')
+    end
+  end,
   keys = function()
     local keymaps = require('config.keymaps')
     local telescope = require('telescope.builtin')
