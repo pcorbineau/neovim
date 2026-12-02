@@ -24,6 +24,9 @@ return {
   },
 
   on_init = function(client)
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.documentRangeFormattingProvider = false
+
     if client.workspace_folders then
       local root = client.workspace_folders[1].name
 
@@ -78,6 +81,8 @@ return {
   end,
 
   settings = {
-    Lua = {},
+    Lua = {
+      format = { enable = false },
+    },
   },
 }
