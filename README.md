@@ -10,6 +10,9 @@ Personal Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nv
 - Git
 - A [Nerd Font](https://www.nerdfonts.com/) (for icons)
 - `ripgrep` (for Telescope / grug-far searches)
+- Optional: `cmake` (or `make` with a C compiler) to build `telescope-fzf-native`.
+  Without either, the plugin is skipped and Telescope falls back to its default
+  sorter, so Neovim still starts and works normally.
 
 ## Installation
 
