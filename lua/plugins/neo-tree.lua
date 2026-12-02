@@ -14,13 +14,15 @@ return {
       end,
     })
     -- neo-tree buffers can't be restored from sessions (e.g. :restart): E95
-    vim.api.nvim_create_autocmd('SessionWritePre', {
-      callback = function()
-        if package.loaded['neo-tree'] then
-          vim.cmd('Neotree close')
-        end
-      end,
-    })
+    if vim.fn.exists('##SessionWritePre') == 1 then
+      vim.api.nvim_create_autocmd('SessionWritePre', {
+        callback = function()
+          if package.loaded['neo-tree'] then
+            vim.cmd('Neotree close')
+          end
+        end,
+      })
+    end
     vim.api.nvim_create_autocmd('SessionLoadPost', {
       callback = function()
         vim.cmd('Neotree show')
