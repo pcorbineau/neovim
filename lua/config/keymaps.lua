@@ -24,6 +24,8 @@ M.workspace_diagnostics = '<leader>x'
 
 -- ToggleTerm
 M.toggleterm = '<leader>tt'
+M.opencode = '<leader>to'
+M.lazygit = '<leader>tg'
 
 -- neo-tree
 M.neotree = '<leader>e'
