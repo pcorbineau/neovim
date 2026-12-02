@@ -1,0 +1,11 @@
+# Normalize to LF in the repository and in the working tree, on every OS.
+# eol=lf overrides core.autocrlf so Windows checkouts stay LF too.
+* text=auto eol=lf
+
+# Binary files: never touch
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
