@@ -2,7 +2,7 @@
 
 Personal Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nvim) for plugin management.
 
-![Neovim editing lua/config/lspattach.lua](assets/screenshot.svg)
+![Neovim editing lua/config/lspattach.lua](assets/screenshot.png)
 
 ## Requirements
 
