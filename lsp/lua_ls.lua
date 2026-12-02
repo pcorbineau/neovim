@@ -29,11 +29,9 @@ return {
 
       -- Only apply Neovim-specific settings to your
       -- Neovim configuration, not unrelated Lua projects.
-      if root ~= vim.fn.stdpath('config')
-          and (
-            vim.uv.fs_stat(root .. '/.luarc.json')
-            or vim.uv.fs_stat(root .. '/.luarc.jsonc')
-          )
+      if
+        root ~= vim.fn.stdpath('config')
+        and (vim.uv.fs_stat(root .. '/.luarc.json') or vim.uv.fs_stat(root .. '/.luarc.jsonc'))
       then
         return
       end

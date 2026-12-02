@@ -14,7 +14,7 @@ return {
           })
         end,
         mode = { 'v' },
-        { desc = 'find and replace' }
+        { desc = 'find and replace' },
       },
     }
   end,

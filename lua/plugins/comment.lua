@@ -5,11 +5,17 @@ local function find_block_comment(line, col, left, right)
   local search = 1
   while true do
     local s = line:find(left, search, true)
-    if not s then return end
+    if not s then
+      return
+    end
     local e = line:find(right, s + #left, true)
-    if not e then return end
+    if not e then
+      return
+    end
     local stop = e + #right - 1
-    if col >= s and col <= stop then return s, stop end
+    if col >= s and col <= stop then
+      return s, stop
+    end
     search = stop + 1
   end
 end

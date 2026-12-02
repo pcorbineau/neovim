@@ -57,7 +57,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         end
       end
     end
-  end
+  end,
 })
 
 -- Workspace diagnostics are only triggered on demand.

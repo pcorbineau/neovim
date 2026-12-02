@@ -26,7 +26,7 @@ return {
   keys = function()
     local keymaps = require('config.keymaps')
     return {
-      { keymaps.compile,   '<cmd>Compile<cr>',   desc = 'Compile Mode' },
+      { keymaps.compile, '<cmd>Compile<cr>', desc = 'Compile Mode' },
       { keymaps.recompile, '<cmd>Recompile<cr>', desc = 'Recompile' },
     }
   end,

@@ -26,7 +26,8 @@ return {
     if not catch2._patched_query then
       local q = catch2.tests_query
       local without_fixture = q:gsub('%.%s*%(identifier%)%s*%?%s*@test%.fixture%s*', '')
-      local with_fixture = q:gsub('%(identifier%)%s*%?%s*@test%.fixture', '(identifier) @test.fixture')
+      local with_fixture =
+        q:gsub('%(identifier%)%s*%?%s*@test%.fixture', '(identifier) @test.fixture')
       -- drop the namespace-only pattern (first one) from the second copy to avoid duplicates
       with_fixture = with_fixture:gsub('^%s*;; query.-;; query', ';; query', 1)
       catch2.tests_query = without_fixture .. '\n' .. with_fixture
@@ -35,8 +36,7 @@ return {
 
     require('neotest').setup({
       adapters = {
-        require('neotest-ctest').setup({
-        }),
+        require('neotest-ctest').setup({}),
       },
     })
   end,
@@ -81,7 +81,7 @@ return {
             require('neotest').run.run()
           end)
         end,
-        desc = 'run nearest test'
+        desc = 'run nearest test',
       },
       {
         keymaps.run_test_file,
@@ -91,7 +91,7 @@ return {
             require('neotest').run.run(file)
           end)
         end,
-        desc = 'run tests in current file'
+        desc = 'run tests in current file',
       },
       {
         keymaps.run_test_workspace,
@@ -100,14 +100,14 @@ return {
             require('neotest').run.run(vim.uv.cwd())
           end)
         end,
-        desc = 'run tests in workspace'
+        desc = 'run tests in workspace',
       },
       {
         keymaps.toggle_test_summary,
         function()
           require('neotest').summary.toggle()
         end,
-        desc = 'toggle test summary'
+        desc = 'toggle test summary',
       },
     }
   end,

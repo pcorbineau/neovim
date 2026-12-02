@@ -47,7 +47,11 @@ return {
         lualine_a = { 'mode' },
         lualine_b = {
           { 'b:gitsigns_head', icon = '\u{e725}' },
-          { 'diff', source = gitsigns_diff, symbols = { added = '\u{f067} ', modified = '\u{f040} ', removed = '\u{f068} ' } },
+          {
+            'diff',
+            source = gitsigns_diff,
+            symbols = { added = '\u{f067} ', modified = '\u{f040} ', removed = '\u{f068} ' },
+          },
         },
         lualine_c = {
           {
@@ -55,21 +59,36 @@ return {
             symbols = (function()
               local s = vim.diagnostic.severity
               local text = vim.diagnostic.config().signs.text
-              return { error = text[s.ERROR], warn = text[s.WARN], info = text[s.INFO], hint = text[s.HINT] }
+              return {
+                error = text[s.ERROR],
+                warn = text[s.WARN],
+                info = text[s.INFO],
+                hint = text[s.HINT],
+              }
             end)(),
           },
           { 'filetype', icon_only = true, separator = '', padding = { left = 1, right = 0 } },
-          { 'filename', path = 1, symbols = { modified = ' ●', readonly = ' \u{f023}', unnamed = '[No Name]' } },
+          {
+            'filename',
+            path = 1,
+            symbols = { modified = ' ●', readonly = ' \u{f023}', unnamed = '[No Name]' },
+          },
         },
         lualine_x = {
           {
-            function() return '\u{f4b8}' end,
+            function()
+              return '\u{f4b8}'
+            end,
             cond = copilot_status,
             color = { fg = '#5ef1ff' },
           },
           {
-            function() return require('lazy.status').updates() end,
-            cond = function() return require('lazy.status').has_updates() end,
+            function()
+              return require('lazy.status').updates()
+            end,
+            cond = function()
+              return require('lazy.status').has_updates()
+            end,
             color = { fg = '#ffbd5e' },
           },
           'lsp_status',

@@ -1,8 +1,7 @@
 return {
   'folke/which-key.nvim',
   event = 'VeryLazy',
-  opts = {
-  },
+  opts = {},
   keys = function()
     local keymaps = require('config.keymaps')
     local which_key = require('which-key')

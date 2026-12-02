@@ -8,9 +8,13 @@ end
 -- Build an LSP `root_dir` that skips template files
 function M.root_dir(markers)
   return function(bufnr, on_dir)
-    if M.is_template(vim.api.nvim_buf_get_name(bufnr)) then return end
+    if M.is_template(vim.api.nvim_buf_get_name(bufnr)) then
+      return
+    end
     local root = vim.fs.root(bufnr, markers)
-    if root then on_dir(root) end
+    if root then
+      on_dir(root)
+    end
   end
 end
 
