@@ -1,8 +1,31 @@
 local terminals = {}
 
+local specs = {
+  opencode = { cmd = 'opencode' },
+  lazygit = { cmd = 'lazygit' },
+}
+
+local function get_terminal(name)
+  if not terminals[name] then
+    local Terminal = require('toggleterm.terminal').Terminal
+    terminals[name] = Terminal:new(vim.tbl_extend('force', {
+      direction = 'float',
+      hidden = true,
+      close_on_exit = true,
+      on_open = function(term)
+        vim.cmd('startinsert!')
+        vim.keymap.set('t', '<C-q>', function()
+          term:toggle()
+        end, { buffer = term.bufnr, desc = 'Close ' .. name })
+      end,
+    }, specs[name]))
+  end
+  return terminals[name]
+end
+
 local function toggle(name)
   return function()
-    terminals[name]:toggle()
+    get_terminal(name):toggle()
   end
 end
 
@@ -12,28 +35,6 @@ return {
   opts = {
     direction = 'float',
   },
-  config = function(_, opts)
-    require('toggleterm').setup(opts)
-
-    local Terminal = require('toggleterm.terminal').Terminal
-
-    terminals.opencode = Terminal:new({
-      cmd = 'opencode',
-      direction = 'float',
-      hidden = true,
-      close_on_exit = true,
-      on_open = function()
-        vim.cmd('startinsert!')
-      end,
-    })
-
-    terminals.lazygit = Terminal:new({
-      cmd = 'lazygit',
-      direction = 'float',
-      hidden = true,
-      close_on_exit = true,
-    })
-  end,
   keys = function()
     local keymaps = require('config.keymaps')
     return {
