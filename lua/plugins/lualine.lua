@@ -17,6 +17,15 @@ return {
       return ok and client ~= nil
     end
 
+    -- Neovim 0.13 native multicursor (see |multicursor|).
+    -- Each extmark in this namespace is an extra cursor next to the primary one.
+    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+
+    local function multicursor_count()
+      local ok, marks = pcall(vim.api.nvim_buf_get_extmarks, 0, mc_ns, 0, -1, { limit = 99 })
+      return ok and #marks or 0
+    end
+
     local colors = require('cyberdream.colors').default
     local function mode(color)
       return {
@@ -75,6 +84,13 @@ return {
           },
         },
         lualine_x = {
+          {
+            function()
+              local count = multicursor_count()
+              return count > 0 and ('\u{f245} %d'):format(count) or ''
+            end,
+            color = { fg = colors.magenta },
+          },
           {
             function()
               return '\u{f4b8}'
